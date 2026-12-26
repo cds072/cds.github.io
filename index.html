@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Server List</title>
+</head>
+<body>
+    <h1>Server List</h1>
+    <pre id="servers">Loading...</pre>
+
+    <script>
+        fetch('./servers.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('servers').textContent =
+                    JSON.stringify(data, null, 2);
+            })
+            .catch(error => {
+                document.getElementById('servers').textContent =
+                    'Error loading server list';
+            });
+    </script>
+</body>
+</html>
